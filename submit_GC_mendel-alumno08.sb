@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-mendel
+#SBATCH --chdir=/home/alumno08/lab-py-advan
+#SBATCH -J gc_content_par
+#SBATCH -o gc_content_%j.out
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+
+# Cargar el módulo de Anaconda
+module load anaconda/2025.06
+
+# Sincronizar los hilos de Numba con los núcleos reservados a SLURM
+export NUMBA_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# Ejecutar el notebook
+ipython GC_content-par-solution-alumno08.ipynb
